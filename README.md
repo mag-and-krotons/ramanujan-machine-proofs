@@ -32,3 +32,8 @@ Abhijit Singh, ORCID 0009-0002-7161-1805.
 ## Challenge 3.1 (Ramanujan Challenge, arXiv:2607.09721, Section 3.1)
 
 `challenge31/PROOF.md` proves that the integral of log x dy/y − log y dx/x along the A-polynomial curve of the knot 7₂, from α to β, equals 4π²/85. The integrand is an exact 11-term sum of dilogarithm differentials. The endpoint values π²/10 and 5π²/34 are proved by exact certificates of Abel five-term and two-term relations; the β endpoint carries the regular 17-gon (s + 1/s = 1 + 2cos(2π/17)). Check: `python3 challenge31/verify_certificate.py challenge31/alpha_certificate.json` (and `beta_certificate.json`).
+
+
+## The two zeta(3) fractions: 8/(7 zeta(3)) and 12/(7 zeta(3))
+
+`zeta3/PROOF.md` proves both. Each is a linear form summed over the half-integers t = 1/2, 3/2, ..., which read zeta(3) at the odd positions, 7 zeta(3)/8. For 8/(7 zeta(3)) the rational function is prod_{j<N} (t + j/2)^2 / prod_{i<=N} (t+i)^2, whose residues give s_N = sum C(N,k)^2 C(2k,N)^2. For 12/(7 zeta(3)) it is prod_{j<N} (t + j + 1/2) / prod_{i<=N} (t+i)^3, whose residues give the Domb numbers. A telescoping certificate gives each recurrence, the companion equals the fraction's own numerator sequence, and an elementary bound makes the form small. Both certificates are checked in B by `b/zeta3.b` (output `b/zeta3.out`).

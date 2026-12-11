@@ -5,3 +5,4 @@ b/rm
 *.fdb_latexmk
 proofs.out
 __pycache__/
+b/z3

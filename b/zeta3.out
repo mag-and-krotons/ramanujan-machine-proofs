@@ -1,0 +1,4 @@
+primes: 2147483647 2147483629 2147483587 2147483579 2147483563 2147483549
+8/(7 zeta(3)): L R_N(t) = G(N,t+1) - G(N,t) with G = R_N (t-1/2)^2 P/(t+N+1)^2, on a 30 x 30 grid: holds
+12/(7 zeta(3)): L R_N(t) = G(N,t+1) - G(N,t) with G = R_N (t-1/2) P/(t+N+1)^3, on a 30 x 30 grid: holds
+negative control (one coefficient of the first certificate changed): FAILS at 870 readings
