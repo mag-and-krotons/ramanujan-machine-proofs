@@ -27,3 +27,8 @@ The same identities are also checked symbolically with SymPy: `verify.py`, `veri
 `catalan_gauges.json`.
 
 Abhijit Singh, ORCID 0009-0002-7161-1805.
+
+
+## Challenge 3.1 (Ramanujan Challenge, arXiv:2607.09721, Section 3.1)
+
+`challenge31/PROOF.md` proves that the integral of log x dy/y − log y dx/x along the A-polynomial curve of the knot 7₂, from α to β, equals 4π²/85. The integrand is an exact 11-term sum of dilogarithm differentials. The endpoint values π²/10 and 5π²/34 are proved by exact certificates of Abel five-term and two-term relations; the β endpoint carries the regular 17-gon (s + 1/s = 1 + 2cos(2π/17)). Check: `python3 challenge31/verify_certificate.py challenge31/alpha_certificate.json` (and `beta_certificate.json`).
