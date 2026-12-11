@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,hyperref,xurl,graphicx}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textbf{Proofs of thirty-seven Ramanujan Machine conjectures}}
+\author{Abhijit Singh\\[2pt]\small Independent Researcher \quad ORCID 0009-0002-7161-1805\\\small \href{mailto:abhijitsingh777@gmail.com}{abhijitsingh777@gmail.com}}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We prove thirty-seven polynomial continued fractions listed as ``new and unproven'' on the Ramanujan Machine
+results page \cite{rm}: the fraction for $1/(1-\log 2)$, all five mixed-zeta fractions, all nine unproven $\pi^2$ fractions,
+and all twenty-two Catalan fractions. Every identity used is checked symbolically by the accompanying SymPy scripts
+\texttt{verify.py} (55 checks) and \texttt{verify\_catalan.py} (21 links, three checks each), with \texttt{verify\_pi2\_row11.py} and \texttt{verify\_pi2\_row4.py} for the last two $\pi^2$ rows. Two statements on the site carry typographical errors, which we correct: the value of the
+third mixed-zeta fraction has the sign of its constant term reversed, and the $b_n$ of the sixth $\pi^2$ row is indexed
+from $n=0$.
+\end{abstract}
+
+\section{Setting}
+A polynomial continued fraction is $\mathrm{CF}=a(0)+\cfrac{b(1)}{a(1)+\cfrac{b(2)}{a(2)+\cdots}}$, with convergents
+$p_n/q_n$, where $p_n=a(n)p_{n-1}+b(n)p_{n-2}$ and likewise $q_n$, from $p_{-1}=1,\ p_0=a(0),\ q_{-1}=0,\ q_0=1$.
+
+\begin{lemma}[Casoratian]\label{lem:cas}
+$p_nq_{n-1}-p_{n-1}q_n=-\prod_{i=1}^n(-b(i))$. Hence, if every $p_n\neq0$,
+\[\frac{q_n}{p_n}=\sum_{j=0}^{n}T_j,\qquad T_j=\frac{\prod_{i=1}^{j}(-b(i))}{p_j\,p_{j-1}},\qquad T_0=\frac{1}{a(0)},\]
+and if $\sum_j T_j$ converges to $S\neq0$, then $\mathrm{CF}=1/S$.
+\end{lemma}
+\begin{proof}
+The Casoratian is $-1$ at $n=0$ and is multiplied by $-b(n)$ at each step. Then
+$q_j/p_j-q_{j-1}/p_{j-1}=-(p_jq_{j-1}-p_{j-1}q_j)/(p_jp_{j-1})=T_j$.
+\end{proof}
+
+When $p_n=\prod_{j=0}^n r(j)$ for a rational $r$, the recurrence for $p_n$ is equivalent to
+\begin{equation}\label{eq:r}
+r(0)=a(0),\qquad r(n+1)\,r(n)=a(n+1)\,r(n)+b(n+1),
+\end{equation}
+and then $T_j/T_{j-1}=-b(j)/(r(j)\,r(j-1))$.
+
+\section{The fraction for $1/(1-\log 2)$}
+\begin{theorem}
+With $a(n)=3n^2+7n+4$ and $b(n)=-2n^2(n+1)^2$, $\ \mathrm{CF}=1/(1-\log 2)$.
+\end{theorem}
+\begin{proof}
+$r(n)=2(n+1)(n+2)$ satisfies \eqref{eq:r}, so $p_n=2^{n+1}(n+1)!\,(n+2)!>0$. Then
+$T_j=\dfrac{2^j j!^2(j+1)!^2}{2^{2j+1}(j+1)!(j+2)!\,j!(j+1)!}=\dfrac{1}{2^{j+1}(j+1)(j+2)}$, and
+\[\sum_{j\ge0}T_j=\sum_{j\ge0}\frac{2^{-(j+1)}}{j+1}-\sum_{j\ge0}\frac{2^{-(j+1)}}{j+2}=\log2-(2\log2-1)=1-\log2.\qedhere\]
+\end{proof}
+
+\section{The five mixed-zeta fractions}
+Each has $b(n)=-n^{2d}$ and $a(n)=n^d+(n+1)^d+\cdots$ as on the site. Write $p_n=((n+1)!)^d\,c(n+1)$; the recurrence for
+$p_n$ becomes
+\begin{equation}\label{eq:c}
+c(0)=1,\qquad (n+2)^d\,c(n+2)=a(n+1)\,c(n+1)-(n+1)^d\,c(n),
+\end{equation}
+and Lemma~\ref{lem:cas} gives $T_{m-1}=1/(m^d\,c(m-1)\,c(m))$, so $1/\mathrm{CF}=\sum_{m\ge1}1/(m^dc(m-1)c(m))$. In each
+case below, $c$ is a polynomial with positive values for $m\ge0$ satisfying \eqref{eq:c}, and
+\begin{equation}\label{eq:split}
+\frac{1}{m^d\,c(m-1)\,c(m)}=\sum_j\frac{\alpha_j}{m^j}+H(m)-H(m+1)
+\end{equation}
+is an identity of rational functions with $\alpha_1=0$ and $H(m)\to0$. Summing over $m\ge1$ gives
+$1/\mathrm{CF}=\sum_j\alpha_j\zeta(j)+H(1)$.
+
+\begin{center}\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llllll@{}}
+\toprule
+$d$ & $a(n)$ & $c(n)$ & $\alpha_j$ & $H(m)$ & CF \\
+\midrule
+4 & $n^4+(n+1)^4+2(n^2+(n+1)^2)$ & $2n+1$ & $\alpha_2=-4,\ \alpha_4=-1$ & $\frac{8}{2m-1}$ & $\frac{-1}{\zeta(4)+4\zeta(2)-8}$\\[3pt]
+5 & $n^5+(n+1)^5+6(n^3+(n+1)^3)$ & $3n^2+3n+1$ & $\alpha_3=3,\ \alpha_5=1$ & $\frac{-9}{2(3m^2-3m+1)}$ & $\frac{2}{2\zeta(5)+6\zeta(3)-9}$\\[3pt]
+5 & $\cdots-4(2n+1)$ & $n^2+n+1$ & $\alpha_3=-1,\ \alpha_5=1$ & $\frac{1}{2(m^2-m+1)}$ & $\frac{2}{2\zeta(5)-2\zeta(3)+1}$\\[3pt]
+5 & $n^5+(n+1)^5+16(\cdots)-4(2n+1)$ & $\tfrac14(5n^4+10n^3+19n^2+14n+4)$ & $\alpha_3=\tfrac{11}4,\ \alpha_5=1$ & $H_4(m)$ & $\frac{64}{64\zeta(5)+176\zeta(3)-273}$\\[3pt]
+7 & as on the site & $2n^2+2n+1$ & $\alpha_3=-4,\ \alpha_7=1$ & $\frac{4}{2m^2-2m+1}$ & $\frac{1}{\zeta(7)-4\zeta(3)+4}$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+Here $H_4(m)=-\dfrac{110m^2-110m+273}{16(5m^4-10m^3+19m^2-14m+4)}$. The values of $H(1)$ are $8,\ -\tfrac92,\ \tfrac12,\
+-\tfrac{273}{64},\ 4$.
+
+\begin{remark}
+The site gives the third value as $2/(2\zeta(5)-2\zeta(3)-1)$. The fraction equals $2/(2\zeta(5)-2\zeta(3)+1)$; the
+site's value differs from it by $4.49$.
+\end{remark}
+
+\section{Seven $\pi^2$ fractions}
+Let $u_k=x^{k+1}k!^2/(2k+2)!$. Then $\sum_{k\ge0}u_k=\sum_{n\ge1}x^n/(n^2\binom{2n}{n})=2\arcsin^2(\sqrt x/2)$, which is
+$\pi^2/8$ for $x=2$ and $\pi^2/18$ for $x=1$ \cite{lehmer}. For each row below, $r$ satisfies \eqref{eq:r} and has no
+zero or pole at integers $n\ge0$, so $p_n\neq0$; and with
+\[f(k)=A+R(k+1)\frac{u_{k+1}}{u_k}-R(k)\]
+one has $f(k)/f(k-1)=(T_k/T_{k-1})/(u_k/u_{k-1})$ and $f(0)u_0=T_0$, so $T_k=f(k)\,u_k$. Since $R$ is bounded and $u_k$
+decays geometrically, $\sum_{k\ge0}T_k=A\sum_k u_k-R(0)\,u_0$, and $\mathrm{CF}=1/(A\,S(x)-R(0)\,x/2)$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}rlllllc@{}}
+\toprule
+row & $a(n)$, $b(n)$ & $r(n)$ & $A$ & $R(k)$ & $x$ & CF\\
+\midrule
+3 & $3n(n+1)+1$, $-2n^4+3n^3$ & $\frac{(n+1)(2n-1)(n^2+5n+2)}{n^2+3n-2}$ & $\tfrac12$ & $\frac{(k+1)(2k+1)}{2(k^2+3k-2)}$ & 2 & $\frac{16}{\pi^2+4}$\\
+6 & $n(3n+7)+3$, $-n^2(n+2)(2n-1)$ & $(n+3)(2n+1)$ & $\tfrac12$ & $\frac{2k+1}{2(k+2)}$ & 2 & $\frac{16}{\pi^2-4}$\\
+7 & $n(3n+7)+3$, $-n^2(n+2)(2n-3)$ & $\frac{(n+3)(2n-1)(n^2+9n+4)}{n^2+7n-4}$ & $\tfrac14$ & $\frac{k(k+7)(2k+1)}{4(k+2)(k^2+7k-4)}$ & 2 & $\frac{32}{\pi^2}$\\
+8 & $n(3n+11)+9$, $-n(n+2)^2(2n-1)$ & $\frac{(n+3)(2n+1)(n^2+9n+12)}{n^2+7n+4}$ & $\tfrac12$ & $\frac{(2k+1)(k^2+7k+8)}{2(k+2)(k^2+7k+4)}$ & 2 & $\frac{16}{\pi^2-8}$\\
+9 & $n(3n+11)+9$, $-n(n+2)^2(2n+1)$ & $(n+3)(2n+3)$ & $-\tfrac12$ & $-\frac{2k+3}{2(k+2)}$ & 2 & $\frac{16}{12-\pi^2}$\\
+10 & $n(3n+15)+15$, $-n(n+2)(n+4)(2n+1)$ & $(n+5)(2n+3)$ & $-\tfrac34$ & $-\frac{3(2k^3+15k^2+39k+32)}{4(k+2)(k+3)(k+4)}$ & 2 & $\frac{32}{32-3\pi^2}$\\
+12 & $n(5n+14)+10$, $-2n^3(2n+3)$ & $2(n+1)(2n+5)$ & $1$ & $\frac{8(k+1)}{3(2k+3)}$ & 1 & $\frac{18}{\pi^2-8}$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{remark}
+On the site, the $b_n$ of row 6, $-(n+1)^2(n+3)(2n+1)$, is indexed from $n=0$ (its first term is $3$). With the
+convention above it is $b(n)=-n^2(n+2)(2n-1)$, the form used here. Rows 2 and 5 ($8/\pi^2$, $18/\pi^2$) are marked
+proven on the site \cite{ko}; the same method covers them ($r(n)=(n+1)(2n+1)$ and $2(n+1)(2n+1)$, $R=0$).
+\end{remark}
+
+\section{The base Catalan fraction}
+\begin{theorem}
+With $a(n)=3n^2+3n+1$ and $b(n)=-2n^4$, $\ \mathrm{CF}=1/(2G)$.
+\end{theorem}
+\begin{proof}
+Let $\rho_k=\big(\binom{2k}{k}/4^k\big)^2$, $\tau(n,k)=\rho_k\,\dfrac{n!\,(2k)!}{(n+2k+1)!}$ and $U(n)=\sum_{k\ge0}\tau(n,k)$.
+With $H(n,k)=-2k(2k+n+1)\tau(n,k)$ one has, as an identity in $k$ for $n\ge1$,
+\[2n^2\tau(n-1,k)-a(n)\tau(n,k)+(n+1)^2\tau(n+1,k)=H(n,k+1)-H(n,k).\]
+Since $H(n,0)=0$ and $H(n,K)\to0$, summing over $k$ gives $2n^2U(n-1)-a(n)U(n)+(n+1)^2U(n+1)=0$. Then
+$X_n=((n+1)!)^2\,U(n+1)$ satisfies $X_n=a(n)X_{n-1}+b(n)X_{n-2}$.
+
+$U(n)>0$ and $U(n)\sim1/n$, while the characteristic roots of the recurrence for $U$ are $1$ and $2$. By the
+Poincar\'e--Perron theorem the solutions whose ratio tends to $2$ dominate, so $X_n$ is a minimal solution. By
+Pincherle's theorem \cite{gautschi} the continued fraction converges and $\mathrm{CF}=a(0)-X_0/X_{-1}=1-U(1)/U(0)$.
+Since $1/(2k+1)-1/((2k+1)(2k+2))=1/(2k+2)$,
+\[\mathrm{CF}=\frac{\sum_k\rho_k/(2k+2)}{\sum_k\rho_k/(2k+1)}.\]
+With $K(x)=\tfrac{\pi}{2}\sum_k\rho_kx^{2k}$, termwise integration (all terms positive) gives
+$\sum_k\rho_k/(2k+1)=\tfrac2\pi\int_0^1K(x)\,dx=\tfrac2\pi\cdot2G$ and
+$\sum_k\rho_k/(2k+2)=\tfrac2\pi\int_0^1xK(x)\,dx=\tfrac2\pi$, the two integrals being classical \cite{byrd}. Hence
+$\mathrm{CF}=(2/\pi)/(4G/\pi)=1/(2G)$.
+\end{proof}
+
+\section{The other twenty-one Catalan fractions}
+Number the site's 22 ``new and unproven'' Catalan rows $1,\dots,22$ in its order; row 1 is the base above. Write
+$K^{(i)}_n=\begin{pmatrix}0&b_i(n)\\1&a_i(n)\end{pmatrix}$ and $A_i=\begin{pmatrix}1&a_i(0)\\0&1\end{pmatrix}$, so that
+$A_i\prod_{n=1}^{N}K^{(i)}_n=\begin{pmatrix}p_{N-1}&p_N\\q_{N-1}&q_N\end{pmatrix}$.
+
+\begin{lemma}[gauge transfer]\label{lem:gauge}
+Let rows $i,j$ have $a(n)=3n^2+O(n)$ and $b(n)=-2n^4+O(n^3)$, and let $U(n)$ be a polynomial matrix with
+\[K^{(i)}_n\,U(n+1)=U(n)\,K^{(j)}_n\quad(n\ge1),\qquad \det U(n)\neq0\quad(n\ge1).\]
+If the recurrence of row $i$ has a minimal solution, then $\mathrm{CF}_j$ converges and $\mathrm{CF}_j=W(\mathrm{CF}_i)$, the
+M\"obius image under $W=A_j\,U(1)^{-1}A_i^{-1}$.
+\end{lemma}
+\begin{proof}
+Solutions of a row's recurrence are row vectors $Z_n=(X_{n-1},X_n)$ with $Z_n=Z_{n-1}K_n$. If $Z$ solves row $i$, then
+$Y_n=Z_nU(n+1)$ solves row $j$: $Y_n=Z_{n-1}K^{(i)}_nU(n+1)=Z_{n-1}U(n)K^{(j)}_n=Y_{n-1}K^{(j)}_n$, and $Z\mapsto Y$ is
+injective since $\det U(n)\ne0$. After dividing by $(n!)^2$, both recurrences have characteristic roots $2$ and $1$, so by
+the Poincar\'e--Perron theorem every nonzero solution has $X_n/X_{n-1}\sim2n^2$ (dominant) or $\sim n^2$ (minimal). A
+minimal $Z$ is $(n!)^2e^{o(n)}$, so $Y$, a polynomial distortion of it, is not dominant: it is the minimal solution of row
+$j$. By Pincherle's theorem \cite{gautschi} $\mathrm{CF}_j$ converges, and $Z_0\propto(1,-\mathrm{CF}_i)A_i$,
+$Y_0\propto(1,-\mathrm{CF}_j)A_j$ (that is, $X_0/X_{-1}=a(0)-\mathrm{CF}$). From $Y_0=Z_0U(1)$,
+$(1,-\mathrm{CF}_j)\propto(1,-\mathrm{CF}_i)\,A_iU(1)A_j^{-1}$, which is $\mathrm{CF}_j=W(\mathrm{CF}_i)$.
+\end{proof}
+
+The base row has a minimal solution (Section~5). For each link below, \texttt{verify\_catalan.py} finds $U(n)$ (the
+null space of a linear system in its coefficients), checks the matrix identity, checks that $\det U(n)$ has no root at an
+integer $n\ge1$, and checks that $W$ maps the site's value of row $i$ to the site's value of row $j$, with $G$ kept as a
+symbol. The matrices themselves are in \texttt{catalan\_gauges.json}. Applying Lemma~\ref{lem:gauge} along the links,
+outward from row 1, proves all 22 rows.
+
+\begin{center}\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lll|lll|lll@{}}
+\toprule
+link & deg & $\det U(n)$ & link & deg & $\det U(n)$ & link & deg & $\det U(n)$\\
+\midrule
+$1\to2$ & 4 & $2n$ & $5\to13$ & 4 & $\tfrac34n(n+1)$ & $7\to16$ & 4 & $6n(n+1)(n+2)$\\
+$1\to5$ & 4 & $\tfrac14n(n+1)$ & $5\to14$ & 4 & $-2n^2(n+1)$ & $10\to18$ & 4 & $\tfrac54n(n+1)$\\
+$1\to6$ & 4 & $2n^2(n+1)$ & $6\to12$ & 4 & $6(n+1)(n+2)(n+3)$ & $10\to19$ & 4 & $-6n^2(n+1)$\\
+$2\to3$ & 4 & $54(n+1)$ & $6\to15$ & 4 & $2n(n+1)^2$ & $11\to20$ & 4 & $-2n(n+1)^2$\\
+$2\to7$ & 4 & $6n(n+1)^2$ & $3\to4$ & 4 & $250(n+2)$ & $13\to21$ & 4 & $\tfrac94n(n+1)$\\
+$5\to10$ & 4 & $\tfrac94(n+2)(n+3)$ & $3\to8$ & 4 & $10n(n+1)(n+2)$ & $1\to9$ & 5 & $-\tfrac14n^3$\\
+$5\to11$ & 4 & $2n(n+2)(n+3)$ & & & & $5\to17$ & 5 & $-\tfrac94n^2(n+2)$\\
+ & & & & & & $13\to22$ & 5 & $-\tfrac{45}4n(n+2)^2$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{remark}
+Rows 1--4 are one family, $b(n)=-2n^3(n+c)$ with $c=0,1,2,3$. There the link is
+\[M(n,c)=\begin{pmatrix}-2n^2+(2c+2)n+4c^2+2c&-2n^3(n+c)\\1&n^2+(2c+1)n+(2c+1)^2\end{pmatrix}\]
+for every $c$, and $W$
+is the M\"obius map $X\mapsto2(c+1)(2c+1)X/((2c+1)^2-X)$.
+\end{remark}
+
+\section{The $\pi^2$ fraction $(16+3\pi^2)/(16-\pi^2)$}
+Row 11 ($a(n)=n(3n+9)+7$, $b(n)=-(n+1)^3(2n-3)$) is tied to row 3, proved in Section~4, by
+\[U(n)=\begin{pmatrix}-\tfrac12n^3&\tfrac12n^3(-2n^2-7n+15)\\ \tfrac12n+2&n^3+\tfrac{15}2n^2+\tfrac{13}2n+2\end{pmatrix},\qquad
+K^{(3)}_nU(n+1)=U(n)K^{(11)}_n,\qquad\det U(n)=-16n^3.\]
+Both rows have $a(n)=3n^2+O(n)$ and $b(n)=-2n^4+O(n^3)$, and row 3's continued fraction converges (Section~4), so its
+recurrence has a minimal solution (Pincherle). Lemma~\ref{lem:gauge} gives $\mathrm{CF}_{11}=W(16/(\pi^2+4))$ with
+$W=A_{11}U(1)^{-1}A_3^{-1}$, and \texttt{verify\_pi2\_row11.py} checks that this is $(16+3\pi^2)/(16-\pi^2)$.
+
+\section{The $\pi^2$ fraction $24/\pi^2$}
+\begin{theorem}
+With $a(n)=7n(n+1)+2$ and $b(n)=8n^4$, $\ \mathrm{CF}=24/\pi^2$.
+\end{theorem}
+\begin{proof}
+Let $B(n,k)=\binom nk^2\binom{2k}{n}$ and $F_n=\sum_kB(n,k)$. With
+$G(n,k)=(n+1)(2k-3n-1)\binom nk^2\binom{2k+2}{n+1}$,
+\[(n+1)^2B(n+1,k)-(7n^2+7n+2)B(n,k)-8n^2B(n-1,k)=G(n,k)-G(n,k-1),\]
+so $(n+1)^2F_{n+1}=(7n^2+7n+2)F_n+8n^2F_{n-1}$, with $F_0=1,\ F_1=2$ ($F_n$ are the Franel numbers). Hence
+$p_n=((n+1)!)^2F_{n+1}$.
+
+Let $c(n,k)=H_2(n)-\sum_{m=1}^{k}\frac{(-1)^m}{m^2\binom nm}$, with $H_2(n)=\sum_{j\le n}j^{-2}$, and
+$Q_n=\tfrac14\sum_kB(n,k)\,c(n,k)$. By induction on $k$, $c(n,k)-c(n-1,k)=\delta(n,k)=\dfrac{(-1)^k}{n^2\binom{n-1}{k}}$.
+Writing the recurrence applied to $B\,c$, summing by parts against $G$, and using
+\begin{multline*}-G(n,k-1)\big(c(n,k)-c(n,k-1)\big)+(n+1)^2B(n+1,k)\,\delta(n+1,k)\\+8n^2B(n-1,k)\,\delta(n,k)=H(n,k)-H(n,k-1),\end{multline*}
+\[H(n,k)=-\frac{4(-1)^k(4kn+2k-3n^2-n)\,(2k+1)!}{n(n+1)\,k!\,(n-k)!\,(2k-n+1)!},\]
+whose boundary terms vanish, $Q_n$ satisfies the same recurrence as $F_n$, with $Q_0=0$, $Q_1=1$. So the denominators of
+the continued fraction are $q_n=((n+1)!)^2Q_{n+1}$, and $1/\mathrm{CF}=\lim Q_n/F_n$.
+
+The weights $w_k=B(n,k)/F_n$ are nonnegative and sum to $1$, so
+\[\Big|\frac{Q_n}{F_n}-\frac{H_2(n)}{4}\Big|\le\frac14\sum_{m=1}^{n}\frac{1}{m^2\binom nm}\le\frac14\Big(\frac1n+\frac1{n^2}+
+\frac{\pi^2/6}{\binom n2}\Big)\to0.\]
+Hence $1/\mathrm{CF}=\zeta(2)/4=\pi^2/24$.
+\end{proof}
+\texttt{verify\_pi2\_row4.py} checks the three certificates symbolically (the Franel step, the step of $\delta$ in $k$, and
+$H$), and the recurrence for $Q_n$ exactly for $n<60$.
+
+\section{What is not proved here}
+The two $\zeta(3)$ fractions, Challenge~3.1 and Challenge~3.2.
+
+\section*{Code}
+Every identity used above is checked by the program \texttt{b/rm.b}, written in B (the self-hosting language at
+\url{https://github.com/mag-and-krotons/b}), using whole numbers only. Each identity, cleared of denominators, is a
+polynomial with integer coefficients of degree at most 59 in one variable (or at most 29 in each of two), so it vanishes
+identically if it vanishes at 60 integers (or on a $30\times30$ grid). The program rebuilds each identity from the
+conjecture's own polynomials, which the file \texttt{b/rmdata.b} lists, and evaluates it at those points modulo six primes
+just below $2^{31}$; a false identity would need every coefficient to be divisible by their product, about $2^{186}$.
+All 37 checks pass (\texttt{b/rm.out}), and each fails when one coefficient of its data is changed.
+
+\texttt{verify.py} runs the checks of Sections 2--5 with SymPy and prints \texttt{True} for each (55 checks); its output is
+\texttt{verify.out}. \texttt{verify\_catalan.py} runs the checks of Section~6 (output \texttt{verify\_catalan.out}) and
+writes the gauge matrices to \texttt{catalan\_gauges.json}. Every value was also compared with its continued fraction to at least 59 digits (19 for the
+slowly converging first mixed-zeta fraction).
+
+\begin{thebibliography}{9}\small
+\bibitem{rm} The Ramanujan Machine, Results, \url{https://ramanujanmachine.com/results/} (accessed 11 December 2026).
+\bibitem{lehmer} D.\,H. Lehmer, Interesting series involving the central binomial coefficient, \emph{Amer. Math.
+Monthly} 92 (1985) 449--457.
+\bibitem{ko} S. Kadyrov, A. Orynbassar, On the solutions of second order difference equations with variable
+coefficients, arXiv:2103.03554, 2021.
+\bibitem{gautschi} W. Gautschi, Computational aspects of three-term recurrence relations, \emph{SIAM Review} 9 (1967)
+24--82.
+\bibitem{byrd} P.\,F. Byrd, M.\,D. Friedman, \emph{Handbook of Elliptic Integrals for Engineers and Scientists},
+2nd ed., Springer, 1971.
+\end{thebibliography}
+\end{document}

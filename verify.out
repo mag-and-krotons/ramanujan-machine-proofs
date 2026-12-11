@@ -1,0 +1,60 @@
+log2: r(0) = a(0): True
+log2: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+log2: T_k/T_{k-1} = -b(k)/(r(k) r(k-1)): True
+log2: T_0 = 1/a(0): True
+mixed 1: c(0) = 1: True
+mixed 1: recurrence for c: True
+mixed 1: partial-fraction split: True
+mixed 1: 1/CF = -4*zeta(2) - zeta(4) + 8
+mixed 2: c(0) = 1: True
+mixed 2: recurrence for c: True
+mixed 2: partial-fraction split: True
+mixed 2: 1/CF = 3*zeta(3) + zeta(5) - 9/2
+mixed 3: c(0) = 1: True
+mixed 3: recurrence for c: True
+mixed 3: partial-fraction split: True
+mixed 3: 1/CF = -zeta(3) + zeta(5) + 1/2
+mixed 4: c(0) = 1: True
+mixed 4: recurrence for c: True
+mixed 4: partial-fraction split: True
+mixed 4: 1/CF = 11*zeta(3)/4 + zeta(5) - 273/64
+mixed 5: c(0) = 1: True
+mixed 5: recurrence for c: True
+mixed 5: partial-fraction split: True
+mixed 5: 1/CF = -4*zeta(3) + zeta(7) + 4
+pi2 row 3: r(0) = a(0): True
+pi2 row 3: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+pi2 row 3: f(k)/f(k-1) = (T_k/T_{k-1})/(u_k/u_{k-1}): True
+pi2 row 3: f(0) u_0 = 1/a(0): True
+pi2 row 3: 1/(A S(x) - R(0) u_0) = value: True
+pi2 row 6: r(0) = a(0): True
+pi2 row 6: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+pi2 row 6: f(k)/f(k-1) = (T_k/T_{k-1})/(u_k/u_{k-1}): True
+pi2 row 6: f(0) u_0 = 1/a(0): True
+pi2 row 6: 1/(A S(x) - R(0) u_0) = value: True
+pi2 row 7: r(0) = a(0): True
+pi2 row 7: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+pi2 row 7: f(k)/f(k-1) = (T_k/T_{k-1})/(u_k/u_{k-1}): True
+pi2 row 7: f(0) u_0 = 1/a(0): True
+pi2 row 7: 1/(A S(x) - R(0) u_0) = value: True
+pi2 row 8: r(0) = a(0): True
+pi2 row 8: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+pi2 row 8: f(k)/f(k-1) = (T_k/T_{k-1})/(u_k/u_{k-1}): True
+pi2 row 8: f(0) u_0 = 1/a(0): True
+pi2 row 8: 1/(A S(x) - R(0) u_0) = value: True
+pi2 row 9: r(0) = a(0): True
+pi2 row 9: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+pi2 row 9: f(k)/f(k-1) = (T_k/T_{k-1})/(u_k/u_{k-1}): True
+pi2 row 9: f(0) u_0 = 1/a(0): True
+pi2 row 9: 1/(A S(x) - R(0) u_0) = value: True
+pi2 row 10: r(0) = a(0): True
+pi2 row 10: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+pi2 row 10: f(k)/f(k-1) = (T_k/T_{k-1})/(u_k/u_{k-1}): True
+pi2 row 10: f(0) u_0 = 1/a(0): True
+pi2 row 10: 1/(A S(x) - R(0) u_0) = value: True
+pi2 row 12: r(0) = a(0): True
+pi2 row 12: r(n+1) r(n) = a(n+1) r(n) + b(n+1): True
+pi2 row 12: f(k)/f(k-1) = (T_k/T_{k-1})/(u_k/u_{k-1}): True
+pi2 row 12: f(0) u_0 = 1/a(0): True
+pi2 row 12: 1/(A S(x) - R(0) u_0) = value: True
+catalan base: 2n^2 tau(n-1,k) - a(n) tau(n,k) + (n+1)^2 tau(n+1,k) = H(n,k+1) - H(n,k): True

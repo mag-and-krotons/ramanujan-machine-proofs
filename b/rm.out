@@ -1,0 +1,38 @@
+primes: 2147483647 2147483629 2147483587 2147483579 2147483563 2147483549
+1/(1 - log 2): r(n) = 2(n+1)(n+2) carries the recurrence, starts at a(0), and gives T_k = 1/(2^(k+1)(k+1)(k+2)): holds
+mixed zeta 1: c carries the recurrence, the split into zeta values and H telescopes, the value is the site's: holds
+mixed zeta 2: c carries the recurrence, the split into zeta values and H telescopes, the value is the site's: holds
+mixed zeta 3: c carries the recurrence, the split into zeta values and H telescopes, the value is the site's: holds
+mixed zeta 4: c carries the recurrence, the split into zeta values and H telescopes, the value is the site's: holds
+mixed zeta 5: c carries the recurrence, the split into zeta values and H telescopes, the value is the site's: holds
+pi^2 row 3: r carries the recurrence, T_k = f(k) u_k with the given A and R, the value is the site's: holds
+pi^2 row 6: r carries the recurrence, T_k = f(k) u_k with the given A and R, the value is the site's: holds
+pi^2 row 7: r carries the recurrence, T_k = f(k) u_k with the given A and R, the value is the site's: holds
+pi^2 row 8: r carries the recurrence, T_k = f(k) u_k with the given A and R, the value is the site's: holds
+pi^2 row 9: r carries the recurrence, T_k = f(k) u_k with the given A and R, the value is the site's: holds
+pi^2 row 10: r carries the recurrence, T_k = f(k) u_k with the given A and R, the value is the site's: holds
+pi^2 row 12: r carries the recurrence, T_k = f(k) u_k with the given A and R, the value is the site's: holds
+Catalan row 2 from row 1: the link identity, its determinant, and value 1 carried to value 2: holds
+Catalan row 5 from row 1: the link identity, its determinant, and value 1 carried to value 5: holds
+Catalan row 6 from row 1: the link identity, its determinant, and value 1 carried to value 6: holds
+Catalan row 3 from row 2: the link identity, its determinant, and value 2 carried to value 3: holds
+Catalan row 7 from row 2: the link identity, its determinant, and value 2 carried to value 7: holds
+Catalan row 10 from row 5: the link identity, its determinant, and value 5 carried to value 10: holds
+Catalan row 11 from row 5: the link identity, its determinant, and value 5 carried to value 11: holds
+Catalan row 13 from row 5: the link identity, its determinant, and value 5 carried to value 13: holds
+Catalan row 14 from row 5: the link identity, its determinant, and value 5 carried to value 14: holds
+Catalan row 12 from row 6: the link identity, its determinant, and value 6 carried to value 12: holds
+Catalan row 15 from row 6: the link identity, its determinant, and value 6 carried to value 15: holds
+Catalan row 4 from row 3: the link identity, its determinant, and value 3 carried to value 4: holds
+Catalan row 8 from row 3: the link identity, its determinant, and value 3 carried to value 8: holds
+Catalan row 16 from row 7: the link identity, its determinant, and value 7 carried to value 16: holds
+Catalan row 18 from row 10: the link identity, its determinant, and value 10 carried to value 18: holds
+Catalan row 19 from row 10: the link identity, its determinant, and value 10 carried to value 19: holds
+Catalan row 20 from row 11: the link identity, its determinant, and value 11 carried to value 20: holds
+Catalan row 21 from row 13: the link identity, its determinant, and value 13 carried to value 21: holds
+Catalan row 9 from row 1: the link identity, its determinant, and value 1 carried to value 9: holds
+Catalan row 17 from row 5: the link identity, its determinant, and value 5 carried to value 17: holds
+Catalan row 22 from row 13: the link identity, its determinant, and value 13 carried to value 22: holds
+pi^2 row 11 from row 3: the link identity, its determinant, and value 3 carried to value 11: holds
+Catalan base: 2n^2 tau(n-1,k) - a(n) tau(n,k) + (n+1)^2 tau(n+1,k) = H(n,k+1) - H(n,k), with H = -2k(2k+n+1) tau: holds
+Franel row (24/pi^2): the Franel certificate, the step of delta in k, and the companion's certificate H: holds

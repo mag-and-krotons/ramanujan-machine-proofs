@@ -1,0 +1,21 @@
+row 2 from row 1: identity True; det U(n) != 0 for n >= 1: True (det = 2*n); W(value 1) = value 2: True
+row 5 from row 1: identity True; det U(n) != 0 for n >= 1: True (det = n*(n + 1)/4); W(value 1) = value 5: True
+row 6 from row 1: identity True; det U(n) != 0 for n >= 1: True (det = 2*n**2*(n + 1)); W(value 1) = value 6: True
+row 3 from row 2: identity True; det U(n) != 0 for n >= 1: True (det = 54*(n + 1)); W(value 2) = value 3: True
+row 7 from row 2: identity True; det U(n) != 0 for n >= 1: True (det = 6*n*(n + 1)**2); W(value 2) = value 7: True
+row 10 from row 5: identity True; det U(n) != 0 for n >= 1: True (det = 9*(n + 2)*(n + 3)/4); W(value 5) = value 10: True
+row 11 from row 5: identity True; det U(n) != 0 for n >= 1: True (det = 2*n*(n + 2)*(n + 3)); W(value 5) = value 11: True
+row 13 from row 5: identity True; det U(n) != 0 for n >= 1: True (det = 3*n*(n + 1)/4); W(value 5) = value 13: True
+row 14 from row 5: identity True; det U(n) != 0 for n >= 1: True (det = -2*n**2*(n + 1)); W(value 5) = value 14: True
+row 12 from row 6: identity True; det U(n) != 0 for n >= 1: True (det = 6*(n + 1)*(n + 2)*(n + 3)); W(value 6) = value 12: True
+row 15 from row 6: identity True; det U(n) != 0 for n >= 1: True (det = 2*n*(n + 1)**2); W(value 6) = value 15: True
+row 4 from row 3: identity True; det U(n) != 0 for n >= 1: True (det = 250*(n + 2)); W(value 3) = value 4: True
+row 8 from row 3: identity True; det U(n) != 0 for n >= 1: True (det = 10*n*(n + 1)*(n + 2)); W(value 3) = value 8: True
+row 16 from row 7: identity True; det U(n) != 0 for n >= 1: True (det = 6*n*(n + 1)*(n + 2)); W(value 7) = value 16: True
+row 18 from row 10: identity True; det U(n) != 0 for n >= 1: True (det = 5*n*(n + 1)/4); W(value 10) = value 18: True
+row 19 from row 10: identity True; det U(n) != 0 for n >= 1: True (det = -6*n**2*(n + 1)); W(value 10) = value 19: True
+row 20 from row 11: identity True; det U(n) != 0 for n >= 1: True (det = -2*n*(n + 1)**2); W(value 11) = value 20: True
+row 21 from row 13: identity True; det U(n) != 0 for n >= 1: True (det = 9*n*(n + 1)/4); W(value 13) = value 21: True
+row 9 from row 1: identity True; det U(n) != 0 for n >= 1: True (det = -n**3/4); W(value 1) = value 9: True
+row 17 from row 5: identity True; det U(n) != 0 for n >= 1: True (det = -9*n**2*(n + 2)/4); W(value 5) = value 17: True
+row 22 from row 13: identity True; det U(n) != 0 for n >= 1: True (det = -45*n*(n + 2)**2/4); W(value 13) = value 22: True

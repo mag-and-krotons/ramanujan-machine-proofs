@@ -1,0 +1,7 @@
+(i) Franel certificate, symbolic: True
+(ii) delta step in k, symbolic: True  (base k = 0: c(n,0)-c(n-1,0) = 1/n^2 = delta(n,0))
+(iii) Gosper term exists: True
+    H(n,k+1)-H(n,k) relation, symbolic: True
+    H(n,k) = -4*(-1)**k*(4*k*n + 2*k - 3*n**2 - n)*factorial(2*k + 1)/(n*(n + 1)*factorial(k)*factorial(-k + n)*factorial(2*k - n + 1))
+(ii) c(n,k) - c(n-1,k) = (-1)^k/(n^2 C(n-1,k)) for 1<=n<40, 0<=k<n: True
+(iii) companion q_n obeys the Franel recurrence for 1<=n<60: True ; q_0 = 0.0 , q_1 = 1

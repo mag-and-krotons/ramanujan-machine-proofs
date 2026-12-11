@@ -1,0 +1,7 @@
+b/rm
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+proofs.out
+__pycache__/
